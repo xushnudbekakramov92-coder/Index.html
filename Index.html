@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWANG — Kelajak Texnologiyalari va Aqlli Energiya</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        owang: {
+                            bg: '#060B14',
+                            card: '#0D1524',
+                            border: '#1E293B',
+                            cyan: '#00F0FF',
+                            amber: '#FFB800',
+                            emerald: '#10B981'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom range slider styling for cross-browser polish */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #00F0FF;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #1E293B;
+            border-radius: 999px;
+        }
+        input[type=range].amber-slider::-webkit-slider-thumb {
+            background: #FFB800;
+            box-shadow: 0 0 12px rgba(255, 184, 0, 0.8);
+        }
+        input[type=range].emerald-slider::-webkit-slider-thumb {
+            background: #10B981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+        }
+        /* Grid background pattern */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-owang-bg text-slate-200 font-sans antialiased selection:bg-owang-cyan selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-owang-cyan/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/2 -right-40 w-96 h-96 bg-owang-amber/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="inset-0 bg-grid absolute opacity-60"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-owang-bg/80 border-b border-owang-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-owang-cyan to-blue-600 p-0.5 shadow-lg shadow-owang-cyan/20 group-hover:shadow-owang-cyan/40 transition-all">
+                        <div class="w-full h-full bg-owang-bg rounded-[10px] flex items-center justify-center">
+                            <!-- Custom SVG Emblem -->
+                            <svg class="w-6 h-6 text-owang-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+                                <circle cx="12" cy="12" r="3" class="fill-owang-amber stroke-owang-amber" />
+                                <line x1="12" y1="2" x2="12" y2="9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-extrabold tracking-wider bg-gradient-to-r from-white via-slate-100 to-owang-cyan bg-clip-text text-transparent">
+                            OWANG
+                        </span>
+                        <span class="block text-[10px] font-mono text-owang-cyan tracking-widest uppercase -mt-1">SYSTEMS v2.6</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#kalkulyator" class="hover:text-owang-cyan transition-colors py-2">Energiya Kalkulyatori</a>
+                    <a href="#loyihalar" class="hover:text-owang-cyan transition-colors py-2">Loyihalar & Modullar</a>
+                    <a href="#terminal" class="hover:text-owang-cyan transition-colors py-2">Tizim Terminali</a>
+                </nav>
+
+                <!-- Action Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#terminal" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-owang-cyan/10 border border-owang-cyan/30 text-owang-cyan text-sm font-semibold hover:bg-owang-cyan hover:text-slate-950 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-owang-emerald animate-ping"></span>
+                        <span>/Owang Faol</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="Menyuni ochish" class="md:hidden p-3 rounded-xl bg-owang-card border border-owang-border text-slate-300 hover:text-owang-cyan">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-owang-border bg-owang-card/95 backdrop-blur-xl px-4 py-4 space-y-2">
+            <a href="#kalkulyator" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-owang-cyan font-medium">
+                <i class="fa-solid fa-bolt text-owang-amber mr-2"></i> Energiya Kalkulyatori
+            </a>
+            <a href="#loyihalar" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-owang-cyan font-medium">
+                <i class="fa-solid fa-layer-group text-owang-cyan mr-2"></i> Loyihalar & Modullar
+            </a>
+            <a href="#terminal" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-owang-cyan font-medium">
+                <i class="fa-solid fa-terminal text-owang-emerald mr-2"></i> Tizim Terminali
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 sm:space-y-28 py-10 sm:py-16">
+
+        <!-- 1. HERO SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-2 sm:pt-6">
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-owang-card border border-owang-border text-xs sm:text-sm font-mono text-owang-cyan">
+                    <i class="fa-solid fa-microchip text-owang-amber"></i>
+                    <span>ODTI Energiya & Texnologik Ekotizim</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                    Kelajak texnologiyalari va <span class="bg-gradient-to-r from-owang-cyan via-sky-400 to-owang-amber bg-clip-text text-transparent">aqlli energiya</span> ekotizimi
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    <strong class="text-slate-200">OWANG</strong> — muhandislik yechimlari, quyosh energiyasi monitoringi va aqlli avtomatlashtirish tizimlarini birlashtiruvchi yagona raqamli markaz. Quvvatni hisoblang, loyihalarni boshqaring va tizim holatini real vaqtda kuzating.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#kalkulyator" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-owang-cyan to-blue-500 text-slate-950 font-bold text-base shadow-lg shadow-owang-cyan/25 hover:shadow-owang-cyan/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Quvvatni Hisoblash</span>
+                    </a>
+                    <a href="#loyihalar" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-owang-card border border-owang-border hover:border-owang-cyan/50 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cubes text-owang-amber"></i>
+                        <span>Modullarni Ko‘rish</span>
+                    </a>
+                </div>
+
+                <!-- Live Quick Telemetry Strip -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-owang-border/70">
+                    <div>
+                        <div class="text-xl sm:text-2xl font-bold font-mono text-white">99.8%</div>
+                        <div class="text-xs sm:text-sm text-slate-400">Tizim Barqarorligi</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-bold font-mono text-owang-cyan">24/7</div>
+                        <div class="text-xs sm:text-sm text-slate-400">Aqlli Telemetriya</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-bold font-mono text-owang-amber">3 ta</div>
+                        <div class="text-xs sm:text-sm text-slate-400">Faol Ekotizim Moduli</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Interactive Core Visual -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-md rounded-3xl bg-owang-card/90 border border-owang-border p-6 sm:p-8 shadow-2xl animate-float">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400">OWANG-CORE // LIVE</span>
+                    </div>
+
+                    <!-- Animated Energy Ring SVG -->
+                    <div class="relative flex items-center justify-center my-4">
+                        <svg class="w-52 h-52 sm:w-60 sm:h-60 transform -rotate-90" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="#1E293B" stroke-width="8" />
+                            <circle id="heroGaugeCircle" cx="60" cy="60" r="52" fill="none" stroke="url(#owangGrad)" stroke-width="8" stroke-dasharray="326.7" stroke-dashoffset="65" stroke-linecap="round" class="transition-all duration-700" />
+                            <defs>
+                                <linearGradient id="owangGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#00F0FF" />
+                                    <stop offset="100%" stop-color="#FFB800" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                            <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Umumiy Quvvat</span>
+                            <span id="heroPowerReadout" class="text-3xl sm:text-4xl font-extrabold font-mono text-white mt-1">12.4 kW</span>
+                            <span class="text-xs font-mono text-owang-emerald mt-1 flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-trend-up"></i> Optimal rejim
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Mini Sensor Bars -->
+                    <div class="space-y-3 mt-6 pt-5 border-t border-owang-border">
+                        <div class="flex justify-between text-xs font-mono">
+                            <span class="text-slate-400">Quyosh Generatsiyasi</span>
+                            <span class="text-owang-amber">84%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-owang-amber to-yellow-300 rounded-full w-[84%]"></div>
+                        </div>
+
+                        <div class="flex justify-between text-xs font-mono pt-1">
+                            <span class="text-slate-400">Akkumulyator Zaxirasi</span>
+                            <span class="text-owang-cyan">92%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-owang-cyan to-blue-400 rounded-full w-[92%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INTERACTIVE SMART CALCULATOR -->
+        <section id="kalkulyator" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-owang-amber">Aqlli Tahlil Tizimi</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Owang Energiya & Quvvat Kalkulyatori</h2>
+                </div>
+                <p class="text-sm text-slate-400 max-w-md">
+                    Quyosh panellari quvvati, batareya sig‘imi va kunlik sarfni o‘zgartirib, oylik tejash va tizim samaradorligini real vaqtda hisoblang.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+                <!-- Sliders Control Panel -->
+                <div class="lg:col-span-6 rounded-3xl bg-owang-card border border-owang-border p-6 sm:p-8 space-y-7">
+                    <!-- Slider 1: Solar Panel Power -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="solarSlider" class="text-sm sm:text-base font-medium text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-solar-panel text-owang-amber"></i>
+                                <span>Quyosh panellari quvvati</span>
+                            </label>
+                            <span id="solarVal" class="px-3 py-1 rounded-lg bg-owang-amber/15 border border-owang-amber/30 font-mono text-sm font-bold text-owang-amber">
+                                10 kW
+                            </span>
+                        </div>
+                        <input id="solarSlider" type="range" min="1" max="50" value="10" step="1" class="w-full amber-slider">
+                        <div class="flex justify-between text-xs font-mono text-slate-500">
+                            <span>1 kW (Uy)</span>
+                            <span>25 kW (Biznes)</span>
+                            <span>50 kW (Sanoat)</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 2: Battery Capacity -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="batterySlider" class="text-sm sm:text-base font-medium text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-car-battery text-owang-cyan"></i>
+                                <span>Batareya (Akkumulyator) sig‘imi</span>
+                            </label>
+                            <span id="batteryVal" class="px-3 py-1 rounded-lg bg-owang-cyan/15 border border-owang-cyan/30 font-mono text-sm font-bold text-owang-cyan">
+                                15 kWh
+                            </span>
+                        </div>
+                        <input id="batterySlider" type="range" min="2" max="100" value="15" step="1" class="w-full">
+                        <div class="flex justify-between text-xs font-mono text-slate-500">
+                            <span>2 kWh</span>
+                            <span>50 kWh</span>
+                            <span>100 kWh</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 3: Daily Consumption -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="consumptionSlider" class="text-sm sm:text-base font-medium text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-plug-circle-bolt text-owang-emerald"></i>
+                                <span>Kunlik o‘rtacha iste'mol</span>
+                            </label>
+                            <span id="consumptionVal" class="px-3 py-1 rounded-lg bg-owang-emerald/15 border border-owang-emerald/30 font-mono text-sm font-bold text-owang-emerald">
+                                28 kWh
+                            </span>
+                        </div>
+                        <input id="consumptionSlider" type="range" min="5" max="180" value="28" step="1" class="w-full emerald-slider">
+                        <div class="flex justify-between text-xs font-mono text-slate-500">
+                            <span>5 kWh</span>
+                            <span>90 kWh</span>
+                            <span>180 kWh</span>
+                        </div>
+                    </div>
+
+                    <!-- Tariff Selector -->
+                    <div class="pt-3 border-t border-owang-border flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs sm:text-sm text-slate-400">Hisob-kitob tarifi (1 kWh):</span>
+                        <div class="inline-flex rounded-xl bg-owang-bg p-1 border border-owang-border">
+                            <button type="button" data-tariff="450" class="tariff-btn px-3 py-2 rounded-lg text-xs font-mono font-semibold bg-owang-cyan text-slate-950 transition-all">
+                                450 so‘m (Aholi)
+                            </button>
+                            <button type="button" data-tariff="900" class="tariff-btn px-3 py-2 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition-all">
+                                900 so‘m (Tijorat)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Calculation Results & Visual Bars -->
+                <div class="lg:col-span-6 rounded-3xl bg-gradient-to-br from-owang-card to-slate-900/90 border border-owang-border p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Daily Generation -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-owang-bg/80 border border-owang-border">
+                            <div class="text-xs font-mono text-slate-400">KUNLIK ISHLAB CHIQARISH</div>
+                            <div id="dailyGenOut" class="text-2xl sm:text-3xl font-extrabold font-mono text-owang-amber mt-1">
+                                48.0 kWh
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">O‘rtacha 4.8 quyosh soati bo‘yicha</div>
+                        </div>
+
+                        <!-- Monthly Generation -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-owang-bg/80 border border-owang-border">
+                            <div class="text-xs font-mono text-slate-400">OYLIK ENERGIYA HAJMI</div>
+                            <div id="monthlyGenOut" class="text-2xl sm:text-3xl font-extrabold font-mono text-owang-cyan mt-1">
+                                1,440 kWh
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">30 kunlik prognoz ko‘rsatkichi</div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Savings Highlight -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-owang-cyan/10 via-blue-500/10 to-owang-amber/10 border border-owang-cyan/30">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono uppercase tracking-wider text-owang-cyan">Oylik Taxminiy Iqtisod (Tejash)</div>
+                                <div id="monthlySavingsOut" class="text-3xl sm:text-4xl font-extrabold font-mono text-white mt-1">
+                                    648,000 so‘m
+                                </div>
+                            </div>
+                            <div class="px-3 py-1.5 rounded-xl bg-owang-emerald/20 border border-owang-emerald/40 text-owang-emerald font-mono text-xs font-bold self-start sm:self-center">
+                                <span id="autonomyBadge">100% Avtonom</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Visual Comparison Bars -->
+                    <div class="space-y-4 pt-2">
+                        <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Energiya Balansi Vizualizatsiyasi</div>
+                        
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-slate-300">Generatsiya vs Iste'mol qoplamasi</span>
+                                <span id="efficiencyPercent" class="text-owang-cyan font-bold">171%</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-owang-bg rounded-full overflow-hidden p-0.5 border border-owang-border">
+                                <div id="coverageBar" class="h-full rounded-full bg-gradient-to-r from-owang-cyan to-owang-emerald transition-all duration-300" style="width: 100%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-slate-300">Tungi zaxira (Batareya avtonomiyasi)</span>
+                                <span id="backupHours" class="text-owang-amber font-bold">12.9 soat</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-owang-bg rounded-full overflow-hidden p-0.5 border border-owang-border">
+                                <div id="backupBar" class="h-full rounded-full bg-gradient-to-r from-owang-amber to-orange-500 transition-all duration-300" style="width: 54%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROJECTS & MODULES SHOWCASE -->
+        <section id="loyihalar" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-owang-cyan">Ekotizim Arxitekturasi</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Loyihalar va Modullar</h2>
+                </div>
+                <p class="text-sm text-slate-400 max-w-md">
+                    Batafsil texnik ko‘rsatkichlarni ko‘rish va modul holatini boshqarish uchun istalgan kartani bosing.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Module 1: ODTI Energiya -->
+                <article data-module="odti" class="module-card group cursor-pointer rounded-3xl bg-owang-card border border-owang-border hover:border-owang-cyan/60 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-owang-cyan/10 border border-owang-cyan/30 flex items-center justify-center text-owang-cyan text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-bolt-lightning"></i>
+                            </div>
+                            <span id="badge-odti" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-owang-emerald/15 text-owang-emerald border border-owang-emerald/30">
+                                ● Faol
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-owang-cyan transition-colors">ODTI Energiya</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Aqlli energiya monitoringi, invertorlar telemetriyasi va sanoat obyektlari uchun yuklama taqsimotini nazorat qiluvchi asosiy platforma.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-owang-border flex items-center justify-between text-xs font-mono text-slate-300">
+                        <span>Versiya: v3.4.1</span>
+                        <span class="text-owang-cyan group-hover:translate-x-1 transition-transform">Batafsil <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+                </article>
+
+                <!-- Module 2: Owang Auto-Tech -->
+                <article data-module="autotech" class="module-card group cursor-pointer rounded-3xl bg-owang-card border border-owang-border hover:border-owang-amber/60 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-owang-amber/10 border border-owang-amber/30 flex items-center justify-center text-owang-amber text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-gauge-high"></i>
+                            </div>
+                            <span id="badge-autotech" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-owang-emerald/15 text-owang-emerald border border-owang-emerald/30">
+                                ● Faol
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-owang-amber transition-colors">Owang Auto-Tech</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Avtomobil elektronikasini diagnostika qilish, OBD-II ma'lumotlarini tahlil etish va gibrid/elektromobil batareyalarini tekshirish tizimi.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-owang-border flex items-center justify-between text-xs font-mono text-slate-300">
+                        <span>Versiya: v2.1.0</span>
+                        <span class="text-owang-amber group-hover:translate-x-1 transition-transform">Batafsil <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+                </article>
+
+                <!-- Module 3: Owang Lab -->
+                <article data-module="lab" class="module-card group cursor-pointer rounded-3xl bg-owang-card border border-owang-border hover:border-purple-400/60 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-400/30 flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-flask-vial"></i>
+                            </div>
+                            <span id="badge-lab" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-owang-amber/15 text-owang-amber border border-owang-amber/30">
+                                ● Sinovda
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">Owang Lab</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            DIY muhandislik tajribalari, Python/Android ilovalar prototiplari, mikrokontrollerlar (ESP32/Arduino) va avtomatlashtirish laboratoriyasi.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-owang-border flex items-center justify-between text-xs font-mono text-slate-300">
+                        <span>Versiya: v1.9-beta</span>
+                        <span class="text-purple-400 group-hover:translate-x-1 transition-transform">Batafsil <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE SYSTEM TERMINAL -->
+        <section id="terminal" class="scroll-mt-24 space-y-6">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-owang-emerald">Boshqaruv Konsoli</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Owang Tezkor Tizim Terminali</h2>
+            </div>
+
+            <div class="rounded-3xl bg-[#04070D] border border-owang-border shadow-2xl overflow-hidden">
+                <!-- Terminal Header -->
+                <div class="px-5 py-3.5 bg-owang-card border-b border-owang-border flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        <span class="ml-2 text-xs font-mono text-slate-400">root@owang-os:~#</span>
+                    </div>
+                    <!-- Quick Command Pills for Mobile/Desktop Convenience -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-cmd="/status" class="quick-cmd px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-owang-cyan hover:text-slate-950 text-xs font-mono text-owang-cyan transition-colors">/status</button>
+                        <button type="button" data-cmd="/energiya" class="quick-cmd px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-owang-amber hover:text-slate-950 text-xs font-mono text-owang-amber transition-colors">/energiya</button>
+                        <button type="button" data-cmd="/info" class="quick-cmd px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-owang-emerald hover:text-slate-950 text-xs font-mono text-owang-emerald transition-colors">/info</button>
+                        <button type="button" data-cmd="/tozalash" class="quick-cmd px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-500 hover:text-white text-xs font-mono text-slate-300 transition-colors">/tozalash</button>
+                    </div>
+                </div>
+
+                <!-- Terminal Output Log -->
+                <div id="terminalOutput" class="p-5 sm:p-6 h-64 overflow-y-auto font-mono text-xs sm:text-sm space-y-2.5 text-slate-300">
+                    <div class="text-owang-cyan">[TIZIM] OWANG OS v2.6 muvaffaqiyatli yuklandi.</div>
+                    <div class="text-slate-400">[YORDAM] Buyruqlarni kiriting: <span class="text-white">/status</span>, <span class="text-white">/energiya</span>, <span class="text-white">/info</span> yoki o‘z eslatmangizni yozing.</div>
+                </div>
+
+                <!-- Terminal Input Form -->
+                <form id="terminalForm" class="p-3 sm:p-4 bg-owang-card/60 border-t border-owang-border flex items-center gap-3">
+                    <span class="text-owang-cyan font-mono font-bold pl-2">&gt;</span>
+                    <input id="terminalInput" type="text" placeholder="Buyruq yoki eslatma yozing (masalan: /status)..." autocomplete="off"
+                        class="w-full bg-transparent text-white font-mono text-sm focus:outline-none placeholder:text-slate-500 py-2">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-owang-cyan text-slate-950 font-mono font-bold text-xs sm:text-sm hover:bg-cyan-300 transition-colors shrink-0">
+                        Yuborish
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-owang-border bg-owang-card/50 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white tracking-wider">OWANG</span>
+                <span>•</span>
+                <span>ODTI Energiya & Muhandislik Ekotizimi</span>
+            </div>
+            <div class="font-mono text-xs text-slate-500">
+                © 2026 OWANG Systems. Barcha tizimlar barqaror.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Module Details Modal -->
+    <div id="moduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="relative w-full max-w-lg rounded-3xl bg-owang-card border border-owang-border p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="modalSubtitle" class="text-xs font-mono uppercase tracking-wider text-owang-cyan">MODUL TAFSILOTLARI</span>
+                    <h3 id="modalTitle" class="text-2xl font-bold text-white mt-1">ODTI Energiya</h3>
+                </div>
+                <button id="closeModalBtn" aria-label="Yopish" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+
+            <!-- Technical Specs List -->
+            <div class="rounded-2xl bg-owang-bg border border-owang-border p-4 space-y-2.5">
+                <div class="text-xs font-mono text-slate-400 uppercase">Texnik Ko‘rsatkichlar</div>
+                <ul id="modalSpecs" class="space-y-2 text-xs sm:text-sm font-mono text-slate-200"></ul>
+            </div>
+
+            <!-- Interactive Status Toggle inside Modal -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <div class="flex items-center gap-3">
+                    <span class="text-sm text-slate-300">Modul holati:</span>
+                    <button id="toggleModuleStatusBtn" type="button" class="px-4 py-2 rounded-xl font-mono text-xs font-bold bg-owang-emerald/20 text-owang-emerald border border-owang-emerald/40 transition-all">
+                        ● Faol (O‘chirish)
+                    </button>
+                </div>
+                <button id="modalDoneBtn" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-owang-cyan text-slate-950 font-bold text-sm hover:bg-cyan-300 transition-colors">
+                    Tayyor
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Application Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Smart Energy Calculator Logic
+            const solarSlider = document.getElementById('solarSlider');
+            const batterySlider = document.getElementById('batterySlider');
+            const consumptionSlider = document.getElementById('consumptionSlider');
+
+            const solarVal = document.getElementById('solarVal');
+            const batteryVal = document.getElementById('batteryVal');
+            const consumptionVal = document.getElementById('consumptionVal');
+
+            const dailyGenOut = document.getElementById('dailyGenOut');
+            const monthlyGenOut = document.getElementById('monthlyGenOut');
+            const monthlySavingsOut = document.getElementById('monthlySavingsOut');
+            const autonomyBadge = document.getElementById('autonomyBadge');
+            const efficiencyPercent = document.getElementById('efficiencyPercent');
+            const coverageBar = document.getElementById('coverageBar');
+            const backupHours = document.getElementById('backupHours');
+            const backupBar = document.getElementById('backupBar');
+            const heroPowerReadout = document.getElementById('heroPowerReadout');
+            const heroGaugeCircle = document.getElementById('heroGaugeCircle');
+
+            let currentTariff = 450; // UZS per kWh
+
+            // Tariff button switching
+            const tariffBtns = document.querySelectorAll('.tariff-btn');
+            tariffBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tariffBtns.forEach(b => {
+                        b.classList.remove('bg-owang-cyan', 'text-slate-950');
+                        b.classList.add('text-slate-400');
+                    });
+                    btn.classList.add('bg-owang-cyan', 'text-slate-950');
+                    btn.classList.remove('text-slate-400');
+                    currentTariff = Number(btn.dataset.tariff);
+                    updateCalculator();
+                });
+            });
+
+            function updateCalculator() {
+                const solarKw = Number(solarSlider.value);
+                const batteryKwh = Number(batterySlider.value);
+                const dailyConsume = Number(consumptionSlider.value);
+
+                // Update badge labels
+                solarVal.textContent = `${solarKw} kW`;
+                batteryVal.textContent = `${batteryKwh} kWh`;
+                consumptionVal.textContent = `${dailyConsume} kWh`;
+
+                // Calculations (Avg 4.8 peak sun hours in Uzbekistan)
+                const sunHours = 4.8;
+                const dailyGen = solarKw * sunHours;
+                const monthlyGen = dailyGen * 30;
+                const monthlySavings = Math.round(monthlyGen * currentTariff);
+
+                // Coverage ratio
+                const coverageRatio = Math.round((dailyGen / dailyConsume) * 100);
+                const clampedCoverage = Math.min(coverageRatio, 100);
+
+                // Backup autonomy in hours (assuming 85% usable battery DoD)
+                const hourlyLoad = dailyConsume / 24;
+                const autonomyHrs = (batteryKwh * 0.85) / hourlyLoad;
+                const clampedBackupPct = Math.min(Math.round((autonomyHrs / 24) * 100), 100);
+
+                // Update DOM outputs
+                dailyGenOut.textContent = `${dailyGen.toFixed(1)} kWh`;
+                monthlyGenOut.textContent = `${Math.round(monthlyGen).toLocaleString('en-US')} kWh`;
+                monthlySavingsOut.textContent = `${monthlySavings.toLocaleString('en-US')} so‘m`;
+
+                efficiencyPercent.textContent = `${coverageRatio}%`;
+                coverageBar.style.width = `${clampedCoverage}%`;
+
+                backupHours.textContent = `${autonomyHrs.toFixed(1)} soat`;
+                backupBar.style.width = `${clampedBackupPct}%`;
+
+                // Sync Hero gauge subtly with calculator
+                heroPowerReadout.textContent = `${(solarKw * 0.88).toFixed(1)} kW`;
+                const maxCircumference = 326.7;
+                const offset = maxCircumference - (maxCircumference * Math.min(solarKw / 50, 0.95));
+                heroGaugeCircle.style.strokeDashoffset = offset;
+
+                // Update Autonomy Status Badge
+                if (coverageRatio >= 100) {
+                    autonomyBadge.textContent = '100% Avtonom';
+                    autonomyBadge.className = 'px-3 py-1.5 rounded-xl bg-owang-emerald/20 border border-owang-emerald/40 text-owang-emerald font-mono text-xs font-bold self-start sm:self-center';
+                } else if (coverageRatio >= 60) {
+                    autonomyBadge.textContent = 'Gibrid Rejim';
+                    autonomyBadge.className = 'px-3 py-1.5 rounded-xl bg-owang-cyan/20 border border-owang-cyan/40 text-owang-cyan font-mono text-xs font-bold self-start sm:self-center';
+                } else {
+                    autonomyBadge.textContent = 'Tarmoq Yordamida';
+                    autonomyBadge.className = 'px-3 py-1.5 rounded-xl bg-owang-amber/20 border border-owang-amber/40 text-owang-amber font-mono text-xs font-bold self-start sm:self-center';
+                }
+            }
+
+            [solarSlider, batterySlider, consumptionSlider].forEach(slider => {
+                slider.addEventListener('input', updateCalculator);
+            });
+
+            // Initialize default calculation
+            updateCalculator();
+
+            // 3. Project & Modules Modal Logic
+            const modulesData = {
+                odti: {
+                    title: 'ODTI Energiya',
+                    subtitle: 'ENERGIYA MONITORING MODULI',
+                    desc: 'Quyosh elektr stansiyalari, sanoat transformatorlari va invertorlar ish faoliyatini real vaqtda kuzatib boruvchi intellektual platforma. Kuchlanish sakrashlarini oldindan aniqlaydi.',
+                    active: true,
+                    specs: [
+                        'Protokol: Modbus RTU / MQTT / RS-485',
+                        'Yangilanish tezligi: 250 ms (Real-time)',
+                        'Platforma: Web & Android APK (Build Ready)',
+                        'Xavfsizlik: Avtomatik yuklama himoyasi'
+                    ]
+                },
+                autotech: {
+                    title: 'Owang Auto-Tech',
+                    subtitle: 'AVTO DIAGNOSTIKA & ELEKTRONIKA',
+                    desc: 'Zamonaviy avtomobillar va elektromobillar batareya bloklarini chuqur tahlil qilish, xato kodlarini o‘qish va sarf-xarajatlarni optimallashtirish tizimi.',
+                    active: true,
+                    specs: [
+                        'Interfeys: CAN-Bus / OBD-II Bluetooth & Wi-Fi',
+                        'Batareya tahlili: Har bir yacheyka kuchlanishi (mV)',
+                        'Hisobot: PDF va bulutli arxivlash',
+                        'Moslik: Gibrid, EV va ICE tizimlari'
+                    ]
+                },
+                lab: {
+                    title: 'Owang Lab',
+                    subtitle: 'MUHANDISLIK VA PROTOTIPLAR',
+                    desc: 'Yangi g‘oyalar sinovdan o‘tkaziladigan tajriba maydoni. Python skriptlari, aqlli uy sensorlari va maxsus algoritmlar shu yerda yaratiladi.',
+                    active: false,
+                    specs: [
+                        'Kontrollerlar: ESP32-S3, Raspberry Pi, STM32',
+                        'Dasturlash muhiti: Python 3, C++, Web UI',
+                        'Holat: Yangi algoritmlar sinovdan o‘tkazilmoqda',
+                        'Ochiq API: Lokal tarmoq orqali ulanish'
+                    ]
+                }
+            };
+
+            const moduleModal = document.getElementById('moduleModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSubtitle = document.getElementById('modalSubtitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalSpecs = document.getElementById('modalSpecs');
+            const toggleModuleStatusBtn = document.getElementById('toggleModuleStatusBtn');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const modalDoneBtn = document.getElementById('modalDoneBtn');
+
+            let selectedModuleKey = null;
+
+            function renderModalStatusButton(isActive) {
+                if (isActive) {
+                    toggleModuleStatusBtn.textContent = '● Faol (O‘chirish)';
+                    toggleModuleStatusBtn.className = 'px-4 py-2 rounded-xl font-mono text-xs font-bold bg-owang-emerald/20 text-owang-emerald border border-owang-emerald/40 transition-all';
+                } else {
+                    toggleModuleStatusBtn.textContent = '● Kutish rejimida (Yoqish)';
+                    toggleModuleStatusBtn.className = 'px-4 py-2 rounded-xl font-mono text-xs font-bold bg-owang-amber/20 text-owang-amber border border-owang-amber/40 transition-all';
+                }
+            }
+
+            function updateCardBadge(key, isActive) {
+                const badge = document.getElementById(`badge-${key}`);
+                if (!badge) return;
+                if (isActive) {
+                    badge.textContent = '● Faol';
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-mono font-semibold bg-owang-emerald/15 text-owang-emerald border border-owang-emerald/30';
+                } else {
+                    badge.textContent = '● Kutishda';
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-mono font-semibold bg-owang-amber/15 text-owang-amber border border-owang-amber/30';
+                }
+            }
+
+            document.querySelectorAll('.module-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const key = card.dataset.module;
+                    const data = modulesData[key];
+                    if (!data) return;
+
+                    selectedModuleKey = key;
+                    modalTitle.textContent = data.title;
+                    modalSubtitle.textContent = data.subtitle;
+                    modalDesc.textContent = data.desc;
+
+                    modalSpecs.innerHTML = data.specs
+                        .map(spec => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-owang-cyan text-xs"></i><span>${spec}</span></li>`)
+                        .join('');
+
+                    renderModalStatusButton(data.active);
+                    moduleModal.classList.remove('hidden');
+                    moduleModal.classList.add('flex');
+                });
+            });
+
+            toggleModuleStatusBtn.addEventListener('click', () => {
+                if (!selectedModuleKey) return;
+                const data = modulesData[selectedModuleKey];
+                data.active = !data.active;
+                renderModalStatusButton(data.active);
+                updateCardBadge(selectedModuleKey, data.active);
+                appendTerminalLog(`[MODUL] "${data.title}" holati o‘zgartirildi: ${data.active ? 'FAOL' : 'KUTISH REJIMI'}`, 'text-owang-cyan');
+            });
+
+            function closeModal() {
+                moduleModal.classList.add('hidden');
+                moduleModal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modalDoneBtn.addEventListener('click', closeModal);
+            moduleModal.addEventListener('click', (e) => {
+                if (e.target === moduleModal) closeModal();
+            });
+
+            // 4. Interactive System Terminal Logic
+            const terminalForm = document.getElementById('terminalForm');
+            const terminalInput = document.getElementById('terminalInput');
+            const terminalOutput = document.getElementById('terminalOutput');
+
+            function appendTerminalLog(text, colorClass = 'text-slate-300') {
+                const line = document.createElement('div');
+                line.className = colorClass;
+                const now = new Date();
+                const timeStr = now.toTimeString().split(' ')[0];
+                line.textContent = `[${timeStr}] ${text}`;
+                terminalOutput.appendChild(line);
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+
+            function processCommand(rawCmd) {
+                const cmd = rawCmd.trim();
+                if (!cmd) return;
+
+                appendTerminalLog(`> ${cmd}`, 'text-white font-semibold');
+
+                const lower = cmd.toLowerCase();
+                if (lower === '/status') {
+                    const activeCount = Object.values(modulesData).filter(m => m.active).length;
+                    appendTerminalLog(`TIZIM HOLATI: Barcha yadrolar barqaror | Faol modullar: ${activeCount}/3 | Harorat: 36°C`, 'text-owang-emerald');
+                } else if (lower === '/energiya') {
+                    appendTerminalLog(`ENERGIYA HISOBOTI: Quyosh=${solarSlider.value} kW | Batareya=${batterySlider.value} kWh | Oylik tejash=${monthlySavingsOut.textContent}`, 'text-owang-amber');
+                } else if (lower === '/info') {
+                    appendTerminalLog(`OWANG PLATFORM v2.6 — ODTI Energiya, Auto-Tech va Muhandislik laboratoriyasi ekotizimi.`, 'text-owang-cyan');
+                } else if (lower === '/tozalash' || lower === '/clear') {
+                    terminalOutput.innerHTML = '';
+                    appendTerminalLog('Terminal oynasi tozalandi.', 'text-slate-400');
+                } else {
+                    appendTerminalLog(`ESLATMA SAQLANDI: "${cmd}" — tizim jurnaliga yozildi.`, 'text-slate-300');
+                }
+            }
+
+            terminalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                processCommand(terminalInput.value);
+                terminalInput.value = '';
+            });
+
+            document.querySelectorAll('.quick-cmd').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    processCommand(btn.dataset.cmd);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
